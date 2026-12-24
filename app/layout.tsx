@@ -1,65 +1,34 @@
 import type { Metadata } from "next";
-import {
-  Bricolage_Grotesque,
-  IBM_Plex_Mono,
-  Instrument_Sans,
-} from "next/font/google";
-import { site } from "@/lib/data";
+import { Instrument_Serif, Inter } from "next/font/google";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
+import { certifications, education, site, socials } from "@/lib/data";
 import "./globals.css";
 
-const instrumentSans = Instrument_Sans({
-  variable: "--font-instrument-sans",
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
   subsets: ["latin"],
+  weight: "400",
+  style: "italic",
   display: "swap",
 });
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-});
+const homeTitle = `${site.name} | Mechanical Engineer, Thermal Sciences and CFD`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    default: site.title,
-    template: `%s — ${site.name}`,
-  },
+  title: { default: homeTitle, template: `%s | ${site.name}` },
   description: site.description,
-  alternates: {
-    canonical: "/",
-  },
-  keywords: [
-    "CFD Engineer",
-    "Computational Fluid Dynamics",
-    "Thermal Sciences",
-    "ANSYS Fluent",
-    "OpenFOAM",
-    "IIT Gandhinagar",
-    "Battery Thermal Management",
-    "Mechanical Engineering",
-  ],
+  authors: [{ name: site.name, url: site.url }],
   openGraph: {
-    title: site.title,
+    title: homeTitle,
     description: site.description,
-    url: site.url,
     siteName: site.name,
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: site.title,
-    description: site.description,
-  },
-  robots: { index: true, follow: true },
+  twitter: { card: "summary_large_image", title: homeTitle, description: site.description },
 };
 
 const jsonLd = {
@@ -67,45 +36,36 @@ const jsonLd = {
   "@type": "Person",
   "@id": `${site.url}/#person`,
   name: site.name,
-  email: site.email,
-  affiliation: {
-    "@type": "CollegeOrUniversity",
-    name: "Indian Institute of Technology Gandhinagar",
-  },
-  jobTitle: "Computational Fluid Dynamics Engineer",
-  description: site.description,
   url: site.url,
-  sameAs: [site.linkedin, site.github],
-  knowsAbout: [
-    "Computational Fluid Dynamics",
-    "Thermal Sciences",
-    "ANSYS Fluent",
-    "OpenFOAM",
-    "Battery Thermal Management",
-  ],
+  email: site.email,
+  jobTitle: site.role,
+  description: site.description,
+  affiliation: { "@type": "CollegeOrUniversity", name: education[0].org },
+  alumniOf: { "@type": "CollegeOrUniversity", name: education[1].org },
+  sameAs: socials.map((s) => s.url).filter(Boolean),
+  knowsAbout: education[0].interests,
+  hasCredential: certifications.map((c) => ({
+    "@type": "EducationalOccupationalCredential",
+    name: c.title,
+    recognizedBy: { "@type": "Organization", name: c.issuer },
+  })),
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${instrumentSans.variable} ${bricolage.variable} ${plexMono.variable} antialiased`}
-      >
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${instrumentSerif.variable}`}
+    >
+      <body className="antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
-        {/* Scroll reveals depend on JS; keep content visible without it */}
-        <noscript>
-          <style>{`.reveal,.stagger .stagger-item{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
-        {children}
+        <SiteHeader />
+        <main id="content" tabIndex={-1} className="outline-none">{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );

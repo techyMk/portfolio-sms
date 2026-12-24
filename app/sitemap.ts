@@ -1,13 +1,9 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/lib/data";
+import { nav, projects, site } from "@/lib/data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    {
-      url: site.url,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
+    ...nav.map((n) => ({ url: n.href === "/" ? site.url : site.url + n.href })),
+    ...projects.map((p) => ({ url: `${site.url}/projects/${p.slug}` })),
   ];
 }

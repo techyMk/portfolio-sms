@@ -1,312 +1,479 @@
 /**
- * Single source of truth for all portfolio content.
- * Swap placeholder values (name, links, images) without touching components.
+ * Single source of truth for the site's text. Edit here; no component changes
+ * needed.
  */
 
 export const site = {
-  name: "Senthil Murugan",
-  title: "Senthil Murugan — Computational Fluid Dynamics Engineer",
+  name: "Senthil Murugan Sakthivel",
+  firstName: "Senthil Murugan",
+  lastName: "Sakthivel",
+  role: "Mechanical Engineer",
+  fields: ["Thermal Sciences", "Computational Fluid Dynamics"],
+  tagline: "Mechanical Engineer | Thermal Sciences | Computational Fluid Dynamics",
   description:
-    "Portfolio of Senthil Murugan — CFD engineer specializing in CFD analysis, thermal optimization, and computational engineering research at IIT Gandhinagar.",
-  // TODO: replace with deployed URL — must start with https:// (new URL() in
-  // app/layout.tsx fails the build otherwise) and have no trailing slash
-  url: "https://example.com",
-  email: "hello@example.com", // TODO: replace
-  linkedin: "https://www.linkedin.com/in/username", // TODO: replace
-  github: "https://github.com/username", // TODO: replace
-  resume: "/assets/resume.pdf",
+    "Senthil Murugan Sakthivel is a Mechanical Engineer and M.Tech student at IIT Gandhinagar working in thermal sciences, fluid mechanics and computational fluid dynamics.",
+  // Must start with https:// and have no trailing slash.
+  url: "https://portfolio-sms-gamma.vercel.app",
+  email: "senthilmurugansakthivel@gmail.com",
+  location: "Gandhinagar, India",
+  motto: ["Dream", "Learn", "Engineer"],
+  closing: "A journey of learning... towards greater impact.",
 };
+
+/** Links with an empty url stay hidden everywhere until one is added. */
+export const socials: { id: "linkedin" | "github" | "youtube"; label: string; url: string }[] = [
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    url: "https://www.linkedin.com/in/senthil-murugan-sakthivel-08a53b251/",
+  },
+  { id: "github", label: "GitHub", url: "" },
+  { id: "youtube", label: "YouTube", url: "" },
+];
+
+/** The resume appears once public/assets/resume.pdf exists (see next.config.ts). */
+export const resumeUrl = process.env.HAS_RESUME ? "/assets/resume.pdf" : "";
 
 export const nav = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Research", href: "#research" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Experience", href: "/experience" },
+  { label: "Research", href: "/research" },
+  { label: "Projects", href: "/projects" },
+  { label: "Skills", href: "/skills" },
+  { label: "Contact", href: "/contact" },
 ];
 
-export const hero = {
-  badge: "Computational Fluid Dynamics Engineer",
-  // Line split balanced so the lockup holds three lines in the 7-col hero
-  heading: {
-    line1: "Engineering the Future",
-    line2: "Through Thermal Sciences &",
-    line3: "Computational Fluid Dynamics",
-  },
-  description:
-    "Driven by innovation in thermal sciences, numerical simulations, and engineering research, specializing in CFD analysis, thermal optimization, and computational engineering solutions.",
-  // The plate is a frame from a real simulation committed to this repo —
-  // regenerate with `node scripts/simulate-hero.js`.
-  plate: {
-    src: "/assets/images/hero-plate.png",
-    alt: "Velocity-magnitude field of vortex shedding behind a circular cylinder",
-    hint: "Velocity magnitude · vortex street",
-    caption:
-      "Vortex shedding past a circular cylinder — velocity magnitude, lattice-Boltzmann (D2Q9), Re ≈ 160",
-  },
-  image: {
-    src: "/assets/images/hero.jpg",
-    alt: "Portrait of Senthil Murugan",
-    hint: "Portrait",
-    caption: "Senthil Murugan",
-  },
+export const home = {
+  intro:
+    "I am a Mechanical Engineer currently pursuing my M.Tech at IIT Gandhinagar, with industrial experience in project planning and execution at Larsen & Toubro.",
+  about: [
+    "My interests lie in Thermal Engineering, Fluid Mechanics, Computational Fluid Dynamics and advanced engineering research.",
+    "I enjoy understanding complex engineering problems, exploring numerical solutions and transforming theoretical knowledge into practical engineering insights.",
+  ],
+  connect:
+    "Whether you are a researcher, professor, engineering professional, recruiter or someone interested in engineering, I would be happy to connect.",
 };
+
+export const journey = [
+  {
+    kind: "study",
+    org: "IIT Gandhinagar",
+    detail: "M.Tech, Mechanical Engineering",
+    period: "2026 – Present",
+  },
+  {
+    kind: "work",
+    org: "Larsen & Toubro Limited",
+    detail: "Graduate Engineer Trainee, Site Planning & Execution",
+    period: "2024 – 2025",
+  },
+  {
+    kind: "study",
+    org: "Government College of Engineering, Salem",
+    detail: "B.E., Mechanical Engineering",
+    period: "2020 – 2024",
+  },
+] as const;
 
 export const about = {
-  body: "I'm driven by a deep fascination with the intricacies of thermal sciences and a clear goal to become a master in Computational Fluid Dynamics. My journey reflects a commitment to pushing the boundaries of mechanical engineering, beginning with industry experience and evolving into advanced research at IIT Gandhinagar.",
-  image: {
-    src: "/assets/images/about.jpg",
-    alt: "Researcher working on thermal engineering simulation in laboratory",
-    hint: "Thermal engineering · research lab",
-    caption: "Thermal engineering laboratory, IIT Gandhinagar",
-  },
-  // Facts only — rendered as a ruled spec list, not animated stat cards.
-  specs: [
-    { key: "Affiliation", value: "IIT Gandhinagar — Research" },
-    { key: "Prev", value: "L&T Minerals & Metals, 2024–25" },
-    { key: "GATE", value: "Qualified — Engineering Sciences (XE)" },
-    { key: "Focus", value: "Thermal sciences / CFD" },
+  title: "Engineering Beyond Boundaries",
+  body: [
+    "My journey in Mechanical Engineering has been shaped by three important experiences: academic learning, industrial exposure and continuous exploration of engineering research.",
+    "I completed my B.E. in Mechanical Engineering from Government College of Engineering, Salem, graduating with a CGPA of 8.83/10.",
+    "My professional journey began at Larsen & Toubro, where I worked as a Graduate Engineer Trainee in the Metals & Minerals IC. I gained industrial exposure through large-scale projects at Tata Steel, Jamshedpur, particularly in LD Converter replacement, blast furnace relining, shutdown planning and site execution.",
+    "Working in an industrial environment helped me understand the importance of engineering coordination, planning, technical decision-making and execution under challenging project conditions.",
+    "Currently, I am pursuing my M.Tech in Mechanical Engineering at IIT Gandhinagar, where I am developing my knowledge in advanced engineering concepts, thermal sciences, fluid mechanics and computational methods.",
+    "I am particularly interested in understanding complex fluid-flow phenomena, numerical simulations, thermal systems and their applications in real-world engineering problems.",
   ],
+  approach: {
+    title: "My Approach",
+    body: [
+      "I believe engineering is not simply about knowing formulas or operating software. It is about understanding the physics behind a problem, developing a logical approach and finding a technically sound solution.",
+      "My long-term objective is to build a career in Research and Development, contributing to meaningful engineering innovations.",
+    ],
+  },
+  philosophy: {
+    title: "Beyond Degrees and Designations",
+    intro: "I believe every stage of a career contributes something valuable.",
+    pillars: [
+      { title: "Industrial experience", text: "teaches execution." },
+      { title: "Academic learning", text: "develops understanding." },
+      { title: "Research", text: "encourages questioning, investigation and innovation." },
+    ],
+    body: [
+      "My objective is to bring these three dimensions together.",
+      "I am continuously learning, exploring new technologies and working towards becoming a capable engineering professional.",
+    ],
+  },
 };
 
-export type SkillItem = { name: string };
-export type SkillCategory = { category: string; items: SkillItem[] };
+export type Experience = {
+  org: string;
+  division: string;
+  position: string;
+  location: string;
+  period: string;
+  overview: string[];
+  groups: { title: string; items: string[] }[];
+  learning: string;
+};
 
-export const skills: SkillCategory[] = [
+export const experience: Experience[] = [
   {
-    category: "Design Software",
-    items: [
-      { name: "AutoCAD" },
-      { name: "CATIA" },
+    org: "Larsen & Toubro Limited",
+    division: "Metals & Minerals IC",
+    position: "Graduate Engineer Trainee – Site Planning & Execution",
+    location: "Tata Steel, Jamshedpur, India",
+    // Add months only after checking the official dates.
+    period: "2024 – 2025",
+    overview: [
+      "Worked on large-scale industrial projects involving LD Converter replacement and Blast Furnace relining at Tata Steel, Jamshedpur.",
+      "My responsibilities involved shutdown planning, schedule preparation, progress monitoring and site execution coordination.",
     ],
-  },
-  {
-    category: "CFD & Simulation",
-    items: [
-      { name: "ANSYS Fluent" },
-      { name: "OpenFOAM" },
+    groups: [
+      {
+        title: "Shutdown Planning and Scheduling",
+        items: [
+          "Independently prepared the complete pre-shutdown schedule for LD1 and LD2 converters and their associated Gas Recovery Stations.",
+          "Developed project schedules using Microsoft Project and Primavera P6.",
+          "Coordinated activities to support execution of critical shutdown milestones.",
+        ],
+      },
+      {
+        title: "Project Monitoring",
+        items: [
+          "Monitored project progress against established baseline schedules.",
+          "Coordinated manpower, materials and equipment requirements.",
+          "Supported timely completion of critical project milestones.",
+        ],
+      },
+      {
+        title: "Site Execution",
+        items: [
+          "Supported site execution activities for Gas Recovery Station works.",
+          "Contributed to fabrication of vessel dismantling structures during shutdowns.",
+          "Participated in industrial project coordination and execution activities.",
+        ],
+      },
+      {
+        title: "Industrial Project Exposure",
+        items: [
+          "LD Converter replacement projects.",
+          "Blast Furnace relining.",
+          "Gas Recovery Station works.",
+          "Vessel dismantling and associated structural fabrication activities.",
+        ],
+      },
     ],
-  },
-  {
-    category: "Programming",
-    items: [
-      { name: "Python" },
-      { name: "Google Gemini" },
-      { name: "Google Colab" },
-      { name: "MATLAB Simulink" },
-    ],
-  },
-  {
-    category: "Project Management",
-    items: [
-      { name: "Microsoft Project" },
-      { name: "Primavera P6" },
-    ],
-  },
-  {
-    category: "Documentation",
-    items: [
-      { name: "Microsoft Excel" },
-      { name: "Microsoft Word" },
-      { name: "Microsoft PowerPoint" },
-    ],
+    learning:
+      "The L&T experience provided practical exposure to industrial project management, shutdown execution, interdisciplinary coordination and real-world engineering challenges.",
   },
 ];
 
-export const experience = [
+export type Education = {
+  org: string;
+  degree: string;
+  department: string;
+  period: string;
+  score?: string;
+  interests?: string[];
+  text?: string;
+  project?: { title: string; text: string; slug: string };
+};
+
+export const education: Education[] = [
   {
-    company: "Larsen & Toubro",
-    division: "L&T Minerals and Metals",
-    duration: "July 2024 — June 2025",
-    position: "Construction Planning Engineer",
-    points: [
-      "Managed complete pre-shutdown and shutdown scheduling for Tata Steel Jamshedpur LD1 and LD2 vessel revamping projects along with the Gas Recovery Station.",
-      "Worked as Execution Engineer for Argon Piping erection.",
-      "Contributed to Gas Recovery Station construction.",
+    org: "Indian Institute of Technology Gandhinagar",
+    degree: "Master of Technology (M.Tech)",
+    department: "Mechanical Engineering",
+    period: "July 2026 – Present",
+    interests: [
+      "Thermal Engineering",
+      "Fluid Mechanics",
+      "Computational Fluid Dynamics",
+      "Numerical Methods",
+      "Advanced Energy Systems",
+      "Heat Transfer",
     ],
-    image: {
-      src: "/assets/images/lnt-project.jpg",
-      alt: "Industrial steel plant construction with pipelines",
-      hint: "Steel plant · piping erection",
-      caption: "LD1/LD2 vessel revamp, Tata Steel Jamshedpur",
+    text: "My postgraduate studies are focused on strengthening my understanding of advanced mechanical engineering concepts and developing the computational and analytical skills required for engineering research.",
+  },
+  {
+    org: "Government College of Engineering, Salem",
+    degree: "Bachelor of Engineering (B.E.)",
+    department: "Mechanical Engineering",
+    period: "2020 – 2024",
+    score: "CGPA 8.83/10",
+    project: {
+      title:
+        "The Use of Vortex Generators in Cooling Performance of Li-ion Battery with Non-Uniform Channels in Electric Vehicles",
+      text: "The project explored the use of vortex generators in improving the cooling performance of lithium-ion battery arrangements with non-uniform cooling channels.",
+      slug: "battery-cooling-vortex-generators",
     },
   },
 ];
-
-export type Project = {
-  title: string;
-  description: string;
-  tech: string[];
-  image: { src: string; alt: string; hint: string; caption: string };
-  /** case-study / repo URL — the card's "View Details" link renders once set */
-  link?: string;
-};
-
-export const projects: { cfd: Project[]; design: Project[] } = {
-  cfd: [
-    {
-      title: "EV Battery Pack Thermal Management",
-      description:
-        "CFD study of lithium-ion battery cooling strategies — comparing air and liquid cold-plate configurations to minimize peak cell temperature and thermal gradients.",
-      tech: ["ANSYS Fluent", "Conjugate Heat Transfer", "Python"],
-      image: {
-        src: "/assets/projects/cfd-1.jpg",
-        alt: "Battery pack thermal management simulation contours",
-        hint: "Temperature contours · battery module",
-        caption: "Temperature contours, battery module",
-      },
-    },
-    {
-      title: "Conjugate Heat Transfer of Pin-Fin Heat Sink",
-      description:
-        "Numerical analysis of forced-convection pin-fin arrays, resolving velocity vectors and Nusselt number distribution to optimize fin geometry for electronics cooling.",
-      tech: ["OpenFOAM", "Heat Transfer", "Grid Independence"],
-      image: {
-        src: "/assets/projects/cfd-2.jpg",
-        alt: "Heat sink simulation with velocity vectors",
-        hint: "Velocity vectors · fin array",
-        caption: "Velocity vectors, pin-fin array",
-      },
-    },
-    {
-      title: "External Aerodynamics Airflow Simulation",
-      description:
-        "Steady RANS simulation of external flow with k-ω SST turbulence modeling — pressure contours, streamline topology, and drag decomposition across Reynolds numbers.",
-      tech: ["ANSYS Fluent", "k-ω SST", "Post-processing"],
-      image: {
-        src: "/assets/projects/cfd-3.jpg",
-        alt: "External aerodynamics simulation with streamlines",
-        hint: "Streamlines · pressure field",
-        caption: "Streamline topology, pressure field",
-      },
-    },
-  ],
-  design: [
-    {
-      title: "Mechanical Assembly Design — CATIA",
-      description:
-        "Full parametric assembly of a mechanical subsystem with tolerance stack-up, interference checks, and production-ready drafting.",
-      tech: ["CATIA", "GD&T", "Drafting"],
-      image: {
-        src: "/assets/projects/design-1.jpg",
-        alt: "CAD assembly of mechanical components",
-        hint: "CAD assembly · exploded view",
-        caption: "CAD assembly, exploded view",
-      },
-    },
-    {
-      title: "3D Exploded-View Component Library",
-      description:
-        "Modular component library with animated exploded views for assembly documentation and design-review walkthroughs.",
-      tech: ["CATIA", "AutoCAD", "3D Modeling"],
-      image: {
-        src: "/assets/projects/design-2.jpg",
-        alt: "3D exploded view of mechanical components",
-        hint: "Exploded view · component library",
-        caption: "Exploded view, component library",
-      },
-    },
-  ],
-};
-
-export const achievements = [
-  {
-    title: "GATE — Engineering Sciences (XE)",
-    // TODO: state the exact rank and year (e.g. "All India Rank 214, 2024") —
-    // specifics read better than adjectives
-    description: "Qualified with an All India Rank in the XE paper.",
-  },
-  {
-    title: "PSU opportunities",
-    description:
-      "Shortlisted on GATE score by public-sector undertakings, including Steel Authority of India Limited (SAIL).",
-  },
-];
-
-export const certifications = {
-  specialization: {
-    org: "Columbia University",
-    title: "Construction Management Specialization",
-    courses: [
-      "Construction Project Management",
-      "Construction Scheduling",
-      "Construction Cost Estimating & Cost Control",
-      "Construction Finance",
-      "The Construction Industry: The Way Forward",
-    ],
-  },
-  training: {
-    org: "Professional Training",
-    items: [
-      { title: "Project Management with Primavera P6", provider: "Udemy" },
-      { title: "Automation in Manufacturing", provider: "NPTEL" },
-    ],
-  },
-};
 
 export const research = {
-  title: "Research Vision",
-  subtitle:
-    "Long-horizon research goals at the intersection of CFD, energy systems, and thermal engineering.",
-  cards: [
+  title: "Exploring the Science Behind Engineering",
+  intro:
+    "My research interests revolve around understanding physical phenomena through theoretical analysis, computational methods and numerical simulations.",
+  areas: [
     {
-      title: "Electric Vehicle Battery Thermal Management",
-      description:
-        "Researching CFD-based methods to improve battery cooling and thermal efficiency.",
+      title: "Thermal Engineering and Heat Transfer",
+      text: "Exploring heat-transfer mechanisms and thermal management challenges in engineering systems.",
+      topics: [
+        "Convective heat transfer",
+        "Thermal management",
+        "Energy systems",
+        "Advanced cooling techniques",
+        "Thermal-fluid interactions",
+      ],
     },
     {
-      title: "Solar Thermal Optimization",
-      description:
-        "Improving solar-thermal system efficiency through CFD simulation studies.",
+      title: "Computational Fluid Dynamics",
+      text: "Interested in numerical modelling and simulation of fluid-flow phenomena to understand complex engineering problems.",
+      topics: [
+        "Fluid-flow modelling",
+        "Numerical methods",
+        "Vorticity and flow structures",
+        "Flow instability",
+        "Computational simulations",
+      ],
+    },
+    {
+      title: "Fluid Mechanics",
+      text: "Understanding fundamental and advanced fluid-flow behaviour, including vortex dynamics, flow interactions and transport phenomena.",
+      topics: [],
+    },
+    {
+      title: "Advanced Thermal Systems",
+      text: "Exploring advanced thermal systems, cooling technologies, energy conversion and their applications in modern engineering.",
+      topics: [],
     },
   ],
+  goal: {
+    title: "Research and Development",
+    text: "My long-term goal is to work on challenging engineering problems that require a combination of physics, numerical modelling, computational tools and innovative thinking.",
+  },
+  /** Publications and presentations. The section appears with the first entry. */
+  outputs: [] as {
+    type: "Publication" | "Presentation";
+    title: string;
+    venue: string;
+    year: string;
+    url?: string;
+  }[],
 };
 
-export const internships = [
+export type Project = {
+  slug: string;
+  title: string;
+  category: string[];
+  overview: string;
+  image: string;
+  imageAlt: string;
+  imageNote: string;
+  sections: { title: string; text?: string; items?: string[] }[];
+  status: string;
+};
+
+export const projects: Project[] = [
   {
-    org: "IIT Madras",
-    type: "Winter Internship",
-    image: {
-      src: "/assets/images/iitm.jpg",
-      alt: "Research laboratory at IIT Madras",
-      hint: "Research laboratory",
-      caption: "Research laboratory, IIT Madras",
-    },
+    slug: "vortex-merging",
+    title: "Numerical Simulation of Vortex Merging",
+    category: ["Computational Fluid Dynamics", "Fluid Mechanics"],
+    overview:
+      "Numerical investigation of the merging dynamics of two co-rotating vortices, focusing on the influence of Reynolds number and initial vortex separation.",
+    image: "/assets/flows/vortex.webp",
+    imageAlt: "Two co-rotating vortices joining, glowing against black",
+    imageNote: "Simulated for this website. Not a result from the project.",
+    sections: [
+      {
+        title: "Problem Statement",
+        text: "Numerical Investigation of the Effects of Reynolds Number and Initial Vortex Separation on the Merging Dynamics of Two Co-Rotating Vortices.",
+      },
+      {
+        title: "Research Objectives",
+        items: [
+          "Investigate the merging behaviour of two co-rotating vortices.",
+          "Understand the influence of Reynolds number.",
+          "Study the effect of initial vortex separation.",
+          "Analyse vorticity distribution and velocity fields.",
+          "Investigate vortex-core interactions and merging time.",
+        ],
+      },
+      {
+        title: "Parameters of Interest",
+        items: [
+          "Reynolds number",
+          "Initial vortex separation",
+          "Vorticity distribution",
+          "Velocity field",
+          "Vortex-core evolution",
+          "Merging dynamics",
+        ],
+      },
+    ],
+    status: "Academic CFD project – IIT Gandhinagar",
   },
   {
-    org: "Purdue University",
-    type: "Summer Internship",
-    image: {
-      src: "/assets/images/purdue.jpg",
-      alt: "Engineering laboratory at Purdue University",
-      hint: "Engineering laboratory",
-      caption: "Engineering laboratory, Purdue University",
-    },
+    slug: "ld-converter-replacement",
+    title: "LD Converter Replacement",
+    category: ["Industrial Engineering", "Project Execution"],
+    overview:
+      "Industrial project exposure through LD Converter replacement works at Tata Steel, Jamshedpur, during my tenure at Larsen & Toubro.",
+    image: "/assets/stock/steel.webp",
+    imageAlt: "Ladle of molten metal inside a steel works",
+    imageNote: "Stock photo. Not the project site.",
+    sections: [
+      {
+        title: "Key Contributions",
+        items: [
+          "Pre-shutdown planning for LD1 and LD2 converters.",
+          "Scheduling associated Gas Recovery Station activities.",
+          "Progress monitoring against baseline schedules.",
+          "Site coordination during shutdown execution.",
+          "Support for vessel dismantling structure fabrication.",
+        ],
+      },
+    ],
+    status: "Professional industrial experience at L&T",
+  },
+  {
+    slug: "battery-cooling-vortex-generators",
+    title: "Li-ion Battery Cooling with Vortex Generators",
+    category: ["Thermal Engineering", "Heat Transfer"],
+    overview:
+      "Undergraduate final-year project investigating the use of vortex generators to improve cooling performance in lithium-ion battery systems with non-uniform channels in electric vehicles.",
+    image: "/assets/stock/ev.webp",
+    imageAlt: "Electric cars connected to chargers",
+    imageNote: "Stock photo. Not from the project.",
+    sections: [
+      {
+        title: "Full Project Title",
+        text: "The Use of Vortex Generators in Cooling Performance of Li-ion Battery with Non-Uniform Channels in Electric Vehicles.",
+      },
+    ],
+    status: "Completed undergraduate academic project",
   },
 ];
 
-export const footer = {
-  tagline: "Engineering Better Thermal Systems Through CFD.",
+/** Shown in the row of figures on the home page. */
+export const facts = [
+  { value: "8.83", label: "B.E. CGPA out of 10" },
+  { value: "2024–25", label: "Industrial work at L&T" },
+  { value: "3", label: "Professional certifications" },
+];
+
+/** Tilted pictures on the home page. Decorative. */
+export const flowGallery = [
+  "/assets/flows/jet.webp",
+  "/assets/stock/smoke.webp",
+  "/assets/stock/film.webp",
+  "/assets/stock/smoke-blue.webp",
+  "/assets/stock/blades.webp",
+  "/assets/stock/smoke-gold.webp",
+];
+
+export const skills: { title: string; items: { name: string; note?: string }[] }[] = [
+  {
+    title: "Computational and Simulation Tools",
+    items: [
+      { name: "ANSYS Fluent", note: "CFD modelling and simulation" },
+      { name: "MATLAB", note: "Numerical computation and engineering analysis" },
+      { name: "SolidWorks", note: "Mechanical CAD and geometry modelling" },
+      { name: "Python", note: "Developing programming and computational skills" },
+    ],
+  },
+  {
+    title: "Project Management Tools",
+    items: [{ name: "Primavera P6" }, { name: "Microsoft Project" }, { name: "Microsoft Excel" }],
+  },
+  {
+    title: "Engineering Knowledge",
+    items: [
+      { name: "Fluid Mechanics" },
+      { name: "Thermodynamics" },
+      { name: "Heat Transfer" },
+      { name: "Computational Fluid Dynamics" },
+      { name: "Numerical Methods" },
+      { name: "Thermal Engineering" },
+      { name: "Industrial Project Planning and Execution" },
+    ],
+  },
+  {
+    title: "Professional Skills",
+    items: [
+      { name: "Engineering problem-solving" },
+      { name: "Technical analysis" },
+      { name: "Project coordination" },
+      { name: "Time management" },
+      { name: "Team collaboration" },
+      { name: "Effective communication" },
+    ],
+  },
+];
+
+export type Certification = {
+  title: string;
+  issuer: string;
+  platform?: string;
+  text: string;
+  /** Direct link to the certificate or the issuer's verification page. */
+  url: string;
+  /** Optional PDF in public/, e.g. "/assets/certificates/primavera-p6.pdf". */
+  pdf?: string;
 };
 
-/**
- * Page-wide figure numbering, derived from content so references stay real:
- * Fig 0 hero flow diagram, Fig 1 hero photo, Fig 2 about, then experience,
- * CFD projects, design projects, internships in page order. Add an entry
- * anywhere and every downstream number shifts automatically.
- */
-export const fig = {
-  diagram: 0,
-  hero: 1,
-  about: 2,
-  experience: (i: number) => 3 + i,
-  cfd: (i: number) => 3 + experience.length + i,
-  design: (i: number) => 3 + experience.length + projects.cfd.length + i,
-  internship: (i: number) =>
-    3 +
-    experience.length +
-    projects.cfd.length +
-    projects.design.length +
-    i,
+/** "View Certificate" activates as soon as url or pdf is filled in. */
+export const certifications: Certification[] = [
+  {
+    title: "Construction Project Management",
+    issuer: "Columbia University",
+    platform: "Coursera",
+    text: "Completed a course in Construction Project Management, developing knowledge of project management principles and practices relevant to construction and engineering projects.",
+    url: "",
+  },
+  {
+    title: "Primavera P6",
+    issuer: "Udemy",
+    text: "Certificate of Completion in Primavera P6, supporting my knowledge of project scheduling and planning tools.",
+    url: "",
+  },
+  {
+    title: "Basics of Automation in Manufacturing",
+    issuer: "NPTEL",
+    text: "Completed the NPTEL course covering fundamentals of automation in manufacturing.",
+    url: "",
+  },
+];
+
+export const teaching = {
+  title: "Making Engineering Easier to Understand",
+  body: [
+    "I enjoy exploring engineering concepts and explaining technical subjects in a logical and understandable manner.",
+    "My interest in teaching comes from the belief that strong fundamentals are essential for solving advanced engineering problems.",
+  ],
+  areas: [
+    "Engineering Mathematics",
+    "Thermodynamics",
+    "Fluid Mechanics",
+    "Heat Transfer",
+    "Fundamentals of Mechanical Engineering",
+    "Introduction to CFD",
+  ],
+  future: [
+    "Educational video content",
+    "Engineering tutorials",
+    "Online learning resources",
+    "Academic guidance",
+  ],
+};
+
+export const contact = {
+  title: "Let's Connect and Collaborate",
+  body: [
+    home.connect,
+    "For professional opportunities, research discussions, academic collaboration and knowledge-sharing initiatives, feel free to reach out.",
+  ],
 };

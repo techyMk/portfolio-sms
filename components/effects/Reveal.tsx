@@ -1,9 +1,6 @@
 "use client";
 
 import {
-  Children,
-  cloneElement,
-  isValidElement,
   useEffect,
   useRef,
   useState,
@@ -16,7 +13,7 @@ import { cn } from "@/lib/utils";
  * Scroll reveals without a motion library: an IntersectionObserver flips a
  * class; the transition itself is pure CSS (see globals.css), so it costs
  * nothing on the main thread and reduced-motion is handled by the stylesheet.
- * A <noscript> fallback in layout.tsx keeps content visible without JS.
+ * Only position animates, so content stays visible without JS.
  */
 
 function useInViewOnce<T extends HTMLElement>(rootMargin = "0px 0px -10% 0px") {
@@ -38,7 +35,7 @@ function useInViewOnce<T extends HTMLElement>(rootMargin = "0px 0px -10% 0px") {
       { rootMargin }
     );
     io.observe(el);
-    // keyboard focus into still-hidden content reveals it immediately
+    // keyboard focus settles the content immediately
     const onFocus = () => {
       setShown(true);
       io.disconnect();
@@ -62,7 +59,7 @@ type RevealProps = {
   y?: number;
 };
 
-/** Quiet fade-and-rise scroll reveal — short travel, quick settle. */
+/** Quiet rise on scroll — short travel, quick settle. */
 export function Reveal({ children, className, delay = 0, y = 12 }: RevealProps) {
   const { ref, shown } = useInViewOnce<HTMLDivElement>();
   return (
@@ -76,49 +73,6 @@ export function Reveal({ children, className, delay = 0, y = 12 }: RevealProps) 
         } as CSSProperties
       }
     >
-      {children}
-    </div>
-  );
-}
-
-type StaggerProps = {
-  children: ReactNode;
-  className?: string;
-};
-
-/** Container that staggers its <StaggerItem> children into view. */
-export function Stagger({ children, className }: StaggerProps) {
-  const { ref, shown } = useInViewOnce<HTMLDivElement>();
-  return (
-    <div
-      ref={ref}
-      className={cn("stagger", shown && "stagger-shown", className)}
-    >
-      {Children.map(children, (child, i) =>
-        isValidElement<{ style?: CSSProperties }>(child)
-          ? cloneElement(child, {
-              style: {
-                ...child.props.style,
-                ["--reveal-delay" as string]: `${i * 0.06}s`,
-              },
-            })
-          : child
-      )}
-    </div>
-  );
-}
-
-export function StaggerItem({
-  children,
-  className,
-  style,
-}: {
-  children: ReactNode;
-  className?: string;
-  style?: CSSProperties;
-}) {
-  return (
-    <div className={cn("stagger-item", className)} style={style}>
       {children}
     </div>
   );
